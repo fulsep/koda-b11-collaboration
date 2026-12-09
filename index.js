@@ -20,28 +20,27 @@ async function prompt(question) {
 let start = true;
 
 do {
-
-  console.log("")
-  console.log("  ====================== ")
-  console.log(" |         McD          │")
-  console.log(" |======================|")
-  console.log(" │  1. Menu List        │")
-  console.log(" │  2. Shopping Cart    │")
-  console.log(" │  3. Order History    │")
-  console.log(" │  4. Exit             │")
-  console.log("  ====================== ")
+  console.log("");
+  console.log("  ====================== ");
+  console.log(" |         McD          │");
+  console.log(" |======================|");
+  console.log(" │  1. Menu List        │");
+  console.log(" │  2. Shopping Cart    │");
+  console.log(" │  3. Order History    │");
+  console.log(" │  4. Exit             │");
+  console.log("  ====================== ");
 
   let selection = await prompt("Choose option: ");
 
   switch (selection) {
     case 1:
-      menuSelection(menuCategories);
+      await menuSelection();
       break;
     case 2:
       const result = await cart(cartItems, prompt, rl);
       if (result === "exit") {
         start = false;
-        exit(rl)
+        exit(rl);
       }
       break;
     case 3:

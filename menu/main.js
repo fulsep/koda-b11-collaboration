@@ -1,5 +1,10 @@
-import verifyUserInput from "../utils/verification";
-import { cartItems } from "../data/items";
+import { cartItems, menuCategories } from "../data/items.js";
+import { rl } from "../index.js";
+import verifyUserInput from "../utils/verification.js";
+
+const tanya = (pertanyaan) => {
+  return rl.question(pertanyaan);
+};
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
@@ -10,46 +15,119 @@ const addToCart = (obj, quantity) => {
   }
 };
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection = async (showMenu, data, userAnswer) => {
-  let show = true;
-
-  while (show) {
-    showMenu(data);
-    console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
+const tanyaPesanan = async () => {
+  while (true) {
+    const value = await tanya(
+      "Apakah anda ingin lanjut berbelanja ? (ya/tidak) : ",
     );
-    let answer = (await userAnswer("Pilih menu pilihan anda : "))
-      .trim()
-      .toLowerCase();
+    const pilihan = value.trim().toLowerCase();
 
-    if (answer == "keluar") {
-      open = false;
-    } else {
-      const itemSelect = data[verifyUserInput.menuItem(answer,data.length)];
-      if (itemSelect) {
-        const quan = parseInt(await userAnswer("Masukan jumlah item : "));
-        if (verifyUserInput.quantiy(quan)) {
-          addToCart(itemSelect, quan);
-          console.log("Berhasil ditambahkan ke Keranjang");
-          const cont = (
-            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
-          )
-            .trim()
-            .toLowerCase();
-          if (cont === "tidak" || cont === "t") {
-            open = false;
-          }
-        } else {
-          console.log("Jumlah tidak valid");
-        }
-      } else {
-        console.log("Pilihan tidak ada!!");
-      }
+    switch (pilihan) {
+      case "ya":
+      case "y":
+        return true;
+      case "tidak":
+      case "t":
+        console.clear();
+        return false;
+      default:
+        console.log("Pilihan tidak ditemukan");
     }
-    console.clear();
   }
-  return cartItems;
 };
 
-export {menuSelection}
+const daftarMenu = async (category) => {
+  console.clear();
+  console.log("============================================");
+  console.log(`| ${category.toUpperCase().padEnd(40)} |`);
+  console.log("============================================");
+
+  const categoryObj = menuCategories.find((item) => item[category]);
+  const allMenu = categoryObj[category];
+
+  allMenu.forEach((item, index) => {
+    const namaMenu = `${index + 1}. ${item.name}`.padEnd(24);
+    const hargaMenu = `Rp.${item.price.toLocaleString("id-ID")}`.padEnd(13);
+
+    console.log(`| ${namaMenu} | ${hargaMenu} |`);
+  });
+
+  console.log("============================================");
+  console.log(
+    `[Info: Menampilkan 1-${allMenu.length} dari ${allMenu.length} item]`,
+  );
+
+  const pilihMenu = (await tanya("Pilih menu pilihan anda : ")).trim();
+
+  const menuIndex = verifyUserInput.menuItem(pilihMenu, allMenu.length);
+  const item = allMenu[menuIndex];
+
+  if (item) {
+    console.log(`Menu dipilih: ${item.name}`);
+    const pilihQty = await tanya("Masukan jumlah item : ");
+    const quantity = parseInt(pilihQty.trim());
+
+    if (verifyUserInput.quantiy(quantity)) {
+      addToCart(item, quantity);
+      console.log("Berhasil ditambahkan ke Keranjang!");
+    } else {
+      console.log("Jumlah tidak valid, masukkan minimal 1");
+    }
+  } else {
+    console.log("Pilihan tidak ada!!");
+  }
+
+  return await tanyaPesanan();
+};
+
+const menuSelection = async () => {
+  const categoryMenu = {
+    1: "Sarapan Pagi",
+    2: "Daging Sapi",
+    3: "Ayam",
+    4: "Ikan",
+    5: "Minuman",
+    6: "Makanan Penutup",
+    7: "Happy Meal",
+    8: "Camilan",
+  };
+  const categoryKey = {
+    1: "sarapanPagi",
+    2: "dagingSapi",
+    3: "ayam",
+    4: "ikan",
+    5: "minuman",
+    6: "makananPenutup",
+    7: "happyMeal",
+    8: "camilan",
+  };
+
+  while (true) {
+    console.clear();
+    console.log("|=================================|");
+    console.log("|          KATEGORI MENU          |");
+    console.log("|=================================|");
+
+    for (const [key, val] of Object.entries(categoryMenu)) {
+      console.log(`| ${key}. ${val.padEnd(29)}|`);
+    }
+
+    console.log("|=================================|");
+
+    const input = (await tanya("Pilih Kategori : ")).trim();
+
+    if (input === "") {
+      return cartItems; // Mengembalikan cartItems saat keluar
+    }
+
+    if (categoryKey[input]) {
+      const lanjut = await daftarMenu(categoryKey[input]);
+      if (!lanjut) return cartItems;
+    } else {
+      console.log("Kategori tidak ada");
+      await tanya("Tekan enter utk kembali ");
+    }
+  }
+};
+
+export { menuSelection };
