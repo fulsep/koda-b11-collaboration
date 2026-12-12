@@ -77,7 +77,7 @@ const menuCategories = [
   },
 ];
 
-let cartItems = [];
-let historyOrder = [];
+const cartItems = [];
+const historyOrder = [];
 
 export { menuCategories, cartItems, historyOrder };

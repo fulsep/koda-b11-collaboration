@@ -1,29 +1,70 @@
 const verifyUserInput = {
+  menuOption: (input, min, max) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") {
+      return false;
+    }
+    const num = Number(trimmed);
+    if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
+      return false;
+    }
+    return num;
+  },
   menuItem: (input, menuLimit) => {
-    const strInput = String(input ?? "").trim();
-    const inputCode = Number(strInput);
-    if (strInput === "" || Number.isNaN(inputCode)) {
+    const inputCode = input;
+    if (inputCode === "") {
       return false;
-    } else if (strInput === "" || Number.isNaN(inputCode)) {
-      return false;
-    } else if (inputCode <= 0 || inputCode > menuLimit) {
+    } else if (Number(inputCode) <= 0 || Number(inputCode) > menuLimit) {
       return false;
     } else {
-      return inputCode;
+      return inputCode - 1;
     }
   },
-  quantiy: (input) => {
-    const strInput = String(input ?? "").trim();
-    const inputCode = Number(strInput);
-    if (strInput === "" || Number.isNaN(inputCode)) {
-      return false;
-    } else if (typeof inputCode !== "number" || Number.isNaN(inputCode)) {
-      return false;
-    } else if (inputCode <= 0) {
+  quantiy: async (userAnswer) => {
+    let verify = true;
+    while (verify) {
+      const input = await userAnswer("Masukan jumlah item : ");
+      const inputCode = Number(input);
+      if (
+        input === "" ||
+        typeof inputCode !== "number" ||
+        inputCode <= 0 ||
+        inputCode % 1 !== 0
+      ) {
+        console.log("Inputan Salah!!");
+      } else {
+        verify = false;
+        return inputCode;
+      }
+    }
+  },
+
+  out: (input) => {
+    if (input.trim().toLowerCase() === "keluar") {
       return false;
     } else {
       return true;
     }
+  },
+  yesNo: (input) => {
+    const trimmed = String(input).trim().toLowerCase();
+    return trimmed === "y" || trimmed === "n";
+  },
+
+  nonEmptyText: (input) => {
+    return String(input).trim().length > 0;
+  },
+
+  payment: (input, grandTotal) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") {
+      return false;
+    }
+    const amount = Number(trimmed);
+    if (Number.isNaN(amount) || amount < grandTotal) {
+      return false;
+    }
+    return amount;
   },
 };
 

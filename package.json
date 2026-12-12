@@ -5,7 +5,9 @@
   "description": "CLI App to make order from MC Donald",
   "main": "index.js",
   "scripts": {
-    "start": "node index"
+    "start": "node index",
+    "lint": "npx eslint .",
+    "lint:fix": "npx eslint --fix ."
   },
   "repository": {
     "type": "git",
@@ -19,5 +21,10 @@
   "bugs": {
     "url": "https://github.com/buckyhelmsmash/koda-b11-collaboration/issues"
   },
-  "homepage": "https://github.com/fulsep/koda-b11-collaboration#readme"
+  "homepage": "https://github.com/fulsep/koda-b11-collaboration#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
 }
