@@ -42,7 +42,7 @@ do {
       await categories(menuCategories,prompt);
       break;
     case 2:
-      await cart(cartItems, prompt);
+      await cart(prompt);
       break;
     case 3:
       displayHistory();
