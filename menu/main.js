@@ -83,6 +83,7 @@ const menuSelection = async (data, userAnswer) => {
         }
       } else {
         console.log("Invalid option");
+        continue;
       }
     }
     console.clear();

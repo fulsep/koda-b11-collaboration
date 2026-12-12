@@ -11,14 +11,18 @@ const verifyUserInput = {
     return num;
   },
   menuItem: (input, menuLimit) => {
-    const inputCode = input;
-    if (inputCode === "") {
+    const inputCode = Number(input);
+
+    if (
+      Number.isNaN(inputCode) ||
+      !Number.isInteger(inputCode) ||
+      inputCode <= 0 ||
+      inputCode > menuLimit
+    ) {
       return false;
-    } else if (Number(inputCode) <= 0 || Number(inputCode) > menuLimit) {
-      return false;
-    } else {
-      return inputCode - 1;
     }
+
+    return inputCode - 1;
   },
   quantiy: async (userAnswer) => {
     let verify = true;
