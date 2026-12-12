@@ -49,15 +49,15 @@ const showMenu = (data) => {
   const items = Object.values(data)[0];
   console.log(
     "=============== " +
-      separateCamelCase(category.toString()) +
-      " ===============\n",
+    separateCamelCase(category.toString()) +
+    " ===============\n",
   );
   items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
   });
-  console.log("0.   Kembali");
+  console.log("b. Back");
+  console.log("m. Main Menu");
   console.log("\n=============================================");
-  console.log("Ketik '0' atau 'keluar' untuk kembali ke main menu\n");
   // console.log(items)
 };
 
@@ -73,9 +73,12 @@ const menuSelection = async (data, userAnswer) => {
       .trim()
       .toLowerCase();
 
-    if (answer === "0" || answer === "keluar") {
+    if (answer === "b") {
       show = false;
       clearScreen();
+    } else if (answer === "m") {
+      clearScreen();
+      return "main";
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, item.length)];
       if (itemSelect) {
@@ -127,36 +130,37 @@ const categories = async (data, userAnswer) => {
       const [category] = Object.keys(menuData);
       console.log(`${index + 1}.${formatCategoryLabel(category)}`);
     });
-    console.log(" │   0. Exit          │");
+    console.log(" │   b. Back          │");
     console.log("  ====================== \n");
 
-    const answer = parseInt(await userAnswer("Choose your category menu: "));
+    const answer = (await userAnswer("Choose your category menu: ")).trim().toLowerCase();
+    let result;
     switch (answer) {
-      case 1:
-        await menuSelection(data[0], userAnswer);
+      case "1":
+        result = await menuSelection(data[0], userAnswer);
         break;
-      case 2:
-        await menuSelection(data[1], userAnswer);
+      case "2":
+        result = await menuSelection(data[1], userAnswer);
         break;
-      case 3:
-        await menuSelection(data[2], userAnswer);
+      case "3":
+        result = await menuSelection(data[2], userAnswer);
         break;
-      case 4:
-        await menuSelection(data[3], userAnswer);
+      case "4":
+        result = await menuSelection(data[3], userAnswer);
         break;
-      case 5:
-        await menuSelection(data[4], userAnswer);
+      case "5":
+        result = await menuSelection(data[4], userAnswer);
         break;
-      case 6:
-        await menuSelection(data[5], userAnswer);
+      case "6":
+        result = await menuSelection(data[5], userAnswer);
         break;
-      case 7:
-        await menuSelection(data[6], userAnswer);
+      case "7":
+        result = await menuSelection(data[6], userAnswer);
         break;
-      case 8:
-        await menuSelection(data[7], userAnswer);
+      case "8":
+        result = await menuSelection(data[7], userAnswer);
         break;
-      case 0:
+      case "b":
         show = false;
         clearScreen();
         break;
@@ -165,6 +169,10 @@ const categories = async (data, userAnswer) => {
         await delay(1000);
         clearScreen();
         break;
+    }
+
+    if (result === "main") {
+      return;
     }
   }
 };
