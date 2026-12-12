@@ -5,7 +5,7 @@ import verifyUserInput from "../utils/verification.js";
 import { menuCategories } from "../data/items.js";
 import { formatRupiah } from "../utils/currency.js";
 
-export default async function cart(cartItems, prompt) {
+export default async function cart(prompt) {
   console.log("\n─────────── CART ───────────");
 
   if (cartItems.length === 0) {
