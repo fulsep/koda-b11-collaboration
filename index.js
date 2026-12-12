@@ -21,11 +21,6 @@ export function separateWords(str) {
   return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
-async function ask(question) {
-  const res = await rl.question(question);
-  return res.trim();
-}
-
 let start = true;
 
 do {
@@ -44,7 +39,7 @@ do {
 
   switch (selection) {
     case 1:
-      await categories(menuCategories,prompt,ask);
+      await categories(menuCategories,prompt);
       break;
     case 2:
       await cart(prompt);
