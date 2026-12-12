@@ -16,7 +16,7 @@ export default function displayHistory() {
     console.log("  └───────────────────┘ ");
 
     if (historyOrder.length === 0) {
-        console.log("  You didn't make any order yet");
+        console.log("No order history yet, Please place your order");
         return;
     }
 

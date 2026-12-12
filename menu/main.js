@@ -27,6 +27,7 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
     cartItems[idxCart].jumlah += quantity;
+    cartItems[idxCart].subtotal = cartItems[idxCart].jumlah * obj.price;
   } else {
     const newObj = {};
     newObj.menu = obj;
@@ -134,7 +135,9 @@ const categories = async (data, userAnswer) => {
         show = false;
         break;
       default:
-        console.log("Your input does not match on any category menu. Please enter again!");
+        console.log(
+          "Your input does not match on any category menu. Please enter again!",
+        );
         break;
     }
   }

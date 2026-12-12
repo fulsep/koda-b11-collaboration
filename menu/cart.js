@@ -179,5 +179,7 @@ function showReceipt(trx) {
   console.log(`TOTAL Payment   : ${formatRupiah(trx.total)}`);
   console.log(`Cash            : ${formatRupiah(trx.pay)}`);
   console.log(`Change          : ${formatRupiah(trx.change)}`);
-  console.log("\n     Thank you for visiting and order our menu at McDonald's Cibubur\n");
+  console.log(
+    "\n     Thank you for visiting and order our menu at McDonald's Cibubur\n",
+  );
 }
