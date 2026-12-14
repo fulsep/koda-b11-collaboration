@@ -8,7 +8,6 @@ import { itemScreen } from "./src/screens/item.js";
 import { mainScreen } from "./src/screens/main.js";
 import { receiptScreen } from "./src/screens/receipt.js";
 import { recommendationScreen } from "./src/screens/recommendation.js";
-import { analyticsScreen } from "./src/screens/analytics.js";
 import { historydetail} from "./src/state/historydetail.js"
 import { reportScreen } from "./src/screens/report.js";
 import { state } from "./src/state/index.js";
@@ -26,7 +25,7 @@ const screens = {
   history: historyScreen,
   recommendation: recommendationScreen,
   analytics: analyticsScreen,
-  historyd: historydetail
+  historyd: historydetail,
   report: reportScreen,
 };
 
