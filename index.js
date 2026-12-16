@@ -3,6 +3,7 @@ import { cartScreen } from "./src/screens/cart.js";
 import { categoryScreen } from "./src/screens/category.js";
 import { checkoutScreen } from "./src/screens/checkout.js";
 import { historyScreen } from "./src/screens/history.js";
+import { orderDetailScreen } from "./src/screens/orderdetail.js";
 import { itemScreen } from "./src/screens/item.js";
 import { mainScreen } from "./src/screens/main.js";
 import { receiptScreen } from "./src/screens/receipt.js";
@@ -21,6 +22,7 @@ const screens = {
   checkout: checkoutScreen,
   receipt: receiptScreen,
   history: historyScreen,
+  orderdetail: orderDetailScreen,
   recommendation: recommendationScreen,
   analytics: analyticsScreen,
 };

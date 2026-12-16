@@ -16,10 +16,17 @@ export function addItem(item, quantity, note) {
     menu: item,
     jumlah: quantity,
     subtotal: item.price * quantity,
-    note: note || ""
+    note: note || "",
   };
   state.cart.push(newEntry);
   return newEntry;
+}
+
+export function reorderItems(trx) {
+  trx.items.forEach((item) => {
+    addItem({ name: item.name, price: item.price }, item.amount);
+  });
+  return state.cart;
 }
 
 export async function clearCart() {
@@ -27,8 +34,8 @@ export async function clearCart() {
     message: "Are you sure?:",
     choices: [
       { name: "Yes", value: "yes" },
-      { name: "Cancel", value: "no" }
-    ]
+      { name: "Cancel", value: "no" },
+    ],
   });
   if (choice === "no") {
     return { screen: "cart", data: {}, message: "" };

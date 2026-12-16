@@ -48,5 +48,5 @@ export async function historyScreen(data) {
     return { screen: "main", data: {}, message: "" };
   }
 
-  return { screen: "receipt", data: { orderNo }, message: "" };
+  return { screen: "orderdetail", data: { orderNo }, message: "" };
 }
