@@ -22,7 +22,7 @@ export async function checkoutScreen(data) {
 
   const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
-    0
+    0,
   );
 
   const initialTotals = calculateTotals(subTotalOrder);
@@ -48,7 +48,7 @@ export async function checkoutScreen(data) {
         return true;
       }
       return "Promo code is not valid.";
-    }
+    },
   });
 
   if (promoCode.trim().toLowerCase() === "cancel") {
@@ -75,7 +75,7 @@ export async function checkoutScreen(data) {
         return "Customer name cannot be empty!";
       }
       return true;
-    }
+    },
   });
 
   if (customerName === "cancel") {
@@ -130,7 +130,7 @@ export async function checkoutScreen(data) {
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
-      amount: jumlah
+      amount: jumlah,
     })),
     subtotal: subTotalOrder,
     discount,
@@ -138,7 +138,7 @@ export async function checkoutScreen(data) {
     tax,
     total: grandTotal,
     pay,
-    change
+    change,
   };
 
   const { orderNo } = addHistory(trx);
@@ -150,7 +150,7 @@ export async function checkoutScreen(data) {
 
   return {
     screen: "receipt",
-    data: { orderNo },
-    message: ""
+    data: { orderNo: trx.orderNo },
+    message: "",
   };
 }
