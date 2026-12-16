@@ -1,7 +1,4 @@
-import { confirm, input, select } from "@inquirer/prompts";
-import { clearCart } from "../state/cart.js";
-import { printCheckout } from "../state/checkout.js";
-import { addHistory } from "../state/history.js";
+import { confirm, input } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
