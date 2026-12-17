@@ -4,9 +4,7 @@ import path from "node:path";
 import { state } from "../state/index.js";
 import { cartBanner } from "../state/shared.js";
 import { displayBanner } from "../utils/display.js";
-import { dateTimeFormat, formatRupiah } from "../utils/format.js";
-
-
+import { formatRupiah } from "../utils/format.js";
 
 export function printReceipt(trx) {
   displayBanner();
@@ -19,7 +17,7 @@ export function printReceipt(trx) {
   console.log(" ├────────────────────────────────────────────────────────┤");
   console.log(` │ No. Pesanan : ${orderNo.padEnd(40)} │`);
   console.log(` │ Kode Struk  : ${String(trx.code).padEnd(40)} │`);
-  console.log(` │ Waktu       : ${String(dateTimeFormat(trx.time)).padEnd(40)} │`);
+  console.log(` │ Waktu       : ${String(trx.time).padEnd(40)} │`);
   console.log(` │ Pemesan     : ${String(trx.customer).padEnd(40)} │`);
   console.log(` │ Metode Bayar: ${String(method).padEnd(40)} │`);
   console.log(" ├────────────────────────────────────────────────────────┤");
@@ -34,37 +32,24 @@ export function printReceipt(trx) {
       ` │     ${formattedStr.padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
     );
   });
-  if (!trx.promo) {
-    console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(
+    ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
+  );
+  console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
+  if (trx.promo) {
+    console.log(` │ Promo Code      :${String(trx.promo).padStart(37)} │`);
     console.log(
-      ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
+      ` │ Discount        :${`-${formatRupiah(trx.discount)}`.padStart(37)} │`,
     );
-
-    console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
-    console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
-    console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
-    console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
-    console.log(" ├────────────────────────────────────────────────────────┤");
-    console.log(" │        Thank you for visiting and ordering our         │");
-    console.log(" │              menu at McDonald's Cibubur                │");
-    console.log(" └────────────────────────────────────────────────────────┘");
-  } else {
-    console.log(" ├────────────────────────────────────────────────────────┤");
-    console.log(
-      ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
-    );
-
-    console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
-    console.log(` │ Promo Code      :${(trx.promo || "-").padStart(37)} │`);
-    console.log(` │ Discount        :${formatRupiah(trx.discount).padStart(37)} │`);
-    console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
-    console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
-    console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
-    console.log(" ├────────────────────────────────────────────────────────┤");
-    console.log(" │        Thank you for visiting and ordering our         │");
-    console.log(" │              menu at McDonald's Cibubur                │");
-    console.log(" └────────────────────────────────────────────────────────┘");
   }
+  console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
+  console.log(` │ ${method.padEnd(16)}:${formatRupiah(trx.pay).padStart(37)} │`);
+  console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(" │        Thank you for visiting and ordering our         │");
+  console.log(" │              menu at McDonald's Cibubur                │");
+  console.log(" └────────────────────────────────────────────────────────┘");
 }
 
 
@@ -114,10 +99,10 @@ async function exportReceiptToTxt(trx) {
     "====================================================",
     "                 McDONALD'S CIBUBUR                 ",
     "====================================================",
-    `Order No.    : ${orderNo}`,
-    `Receipt Code : ${cleanCode}`,
-    `Date & Time  : ${trx.time}`,
-    `Customer     : ${trx.customer}`,
+    `Order No.      : ${orderNo}`,
+    `Receipt Code   : ${cleanCode}`,
+    `Date & Time    : ${trx.time}`,
+    `Customer       : ${trx.customer}`,
     `Payment Method : ${method}`,
     "----------------------------------------------------",
     "ORDER ITEMS                                 SUBTOTAL",
@@ -146,7 +131,8 @@ async function exportReceiptToTxt(trx) {
   lines.push(
     "====================================================",
     `${"TOTAL PAYMENT".padEnd(36)}${formatRupiah(trx.total).padStart(16)}`,
-    `${method.padEnd(36)}${formatRupiah(trx.pay).padStart(16)}`, `${"Change".padEnd(36)}${formatRupiah(trx.change).padStart(16)}`,
+    `${method.padEnd(36)}${formatRupiah(trx.pay).padStart(16)}`,
+    `${"Change".padEnd(36)}${formatRupiah(trx.change).padStart(16)}`,
     "====================================================",
     "    Thank you for visiting and ordering with us!    ",
     "    Please keep this receipt as proof of payment    ",
