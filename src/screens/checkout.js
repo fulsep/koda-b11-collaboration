@@ -7,7 +7,6 @@ import { findPromo } from "../state/promo.js";
 import { clearScreen } from "../utils/display.js";
 import { dateTimeFormat } from "../utils/format.js";
 
-
 const rateTax = 0.1;
 
 const calculateTotals = (subTotalOrder, discount = 0) => {
@@ -23,11 +22,20 @@ export async function checkoutScreen(data) {
 
   const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
-    0,
+    0
   );
 
   const initialTotals = calculateTotals(subTotalOrder);
   printCheckout(subTotalOrder, initialTotals.tax, initialTotals.grandTotal);
+
+  const ok = await confirm({ message: "Confirm Payment?" });
+  if (!ok) {
+    return {
+      screen: "cart",
+      data: {},
+      message: "Checkout cancelled."
+    };
+  }
 
   const promoCode = await input({
     message: `Enter promo code (press Enter to skip, type "cancel" to cancel): `,
@@ -40,7 +48,7 @@ export async function checkoutScreen(data) {
         return true;
       }
       return "Promo code is not valid.";
-    },
+    }
   });
 
   if (promoCode.trim().toLowerCase() === "cancel") {
@@ -60,15 +68,6 @@ export async function checkoutScreen(data) {
     printCheckout(subTotalOrder, tax, grandTotal, promo, discount);
   }
 
-  const ok = await confirm({ message: "Confirm Payment?" });
-  if (!ok) {
-    return {
-      screen: "cart",
-      data: {},
-      message: "Checkout cancelled.",
-    };
-  }
-
   const customerName = await input({
     message: `Please enter customer name (type "cancel" to cancel): `,
     validate: (value) => {
@@ -76,7 +75,7 @@ export async function checkoutScreen(data) {
         return "Customer name cannot be empty!";
       }
       return true;
-    },
+    }
   });
 
   if (customerName === "cancel") {
@@ -89,8 +88,8 @@ export async function checkoutScreen(data) {
       { name: "Cash", value: "Cash" },
       { name: "QRIS", value: "QRIS" },
       { name: "Debit Card", value: "Debit Card" },
-      { name: "E-Wallet (GoPay / OVO / Dana)", value: "E-Wallet" },
-    ],
+      { name: "E-Wallet (GoPay / OVO / Dana)", value: "E-Wallet" }
+    ]
   });
 
   let pay = grandTotal;
@@ -110,7 +109,7 @@ export async function checkoutScreen(data) {
           return `Payment amount must be at least Rp.${grandTotal}!`;
         }
         return true;
-      },
+      }
     });
 
     if (payInput.trim().toLowerCase() === "cancel") {
@@ -119,7 +118,6 @@ export async function checkoutScreen(data) {
 
     pay = Number(payInput.trim());
   }
-
 
   const change = pay - grandTotal;
   const trx = {
@@ -132,7 +130,7 @@ export async function checkoutScreen(data) {
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
-      amount: jumlah,
+      amount: jumlah
     })),
     subtotal: subTotalOrder,
     discount,
@@ -140,19 +138,19 @@ export async function checkoutScreen(data) {
     tax,
     total: grandTotal,
     pay,
-    change,
+    change
   };
 
   const { orderNo } = addHistory(trx);
-  clearCart();
+  clearCart(true);
 
   await input({
-    message: "Payment Successfull, Press Enter to continue....",
+    message: "Payment Successfull, Press Enter to continue...."
   });
 
   return {
     screen: "receipt",
     data: { orderNo },
-    message: "",
+    message: ""
   };
 }

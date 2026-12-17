@@ -6,7 +6,9 @@ export function formatRupiah(num) {
 }
 
 export function dateTimeFormat(str) {
+  if (!str) {return "-";}
   const date = new TZDate(str, "Asia/Jakarta");
-  const hour = format("dd-MM-yyyy HH:mm:ss")(date);
-  return hour;
+  if (Number.isNaN(date.getTime())) {return "-";}
+  return format("EEEE, dd MMMM yyyy HH:mm")(date);
 }
+

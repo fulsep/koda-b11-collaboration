@@ -4,7 +4,9 @@ import path from "node:path";
 import { state } from "../state/index.js";
 import { cartBanner } from "../state/shared.js";
 import { displayBanner } from "../utils/display.js";
-import { formatRupiah } from "../utils/format.js";
+import { dateTimeFormat, formatRupiah } from "../utils/format.js";
+
+
 
 export function printReceipt(trx) {
   displayBanner();
@@ -17,7 +19,7 @@ export function printReceipt(trx) {
   console.log(" ├────────────────────────────────────────────────────────┤");
   console.log(` │ No. Pesanan : ${orderNo.padEnd(40)} │`);
   console.log(` │ Kode Struk  : ${String(trx.code).padEnd(40)} │`);
-  console.log(` │ Waktu       : ${String(trx.time).padEnd(40)} │`);
+  console.log(` │ Waktu       : ${String(dateTimeFormat(trx.time)).padEnd(40)} │`);
   console.log(` │ Pemesan     : ${String(trx.customer).padEnd(40)} │`);
   console.log(` │ Metode Bayar: ${String(method).padEnd(40)} │`);
   console.log(" ├────────────────────────────────────────────────────────┤");

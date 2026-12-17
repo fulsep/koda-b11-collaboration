@@ -20,7 +20,7 @@ export async function deleteCartItems() {
     return { screen: "cart", data: {}, message: "" };
   }
   const choice = await select({
-    message: "Are you sure?:",
+    message: "Cart Items will be deleted. Are you sure?:",
     choices: [
       { name: "Yes", value: "yes" },
       { name: "Cancel", value: "no" }
