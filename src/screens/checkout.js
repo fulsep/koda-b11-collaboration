@@ -1,15 +1,11 @@
-import { confirm, input } from "@inquirer/prompts";
-import { state } from "../state/index.js";
+import { confirm, input, select } from "@inquirer/prompts";
 import { clearCart } from "../state/cart.js";
-import { addHistory } from "../state/history.js";
-import { findPromo } from "../state/promo.js";
 import { printCheckout } from "../state/checkout.js";
 import { addHistory } from "../state/history.js";
 import { state } from "../state/index.js";
 import { findPromo } from "../state/promo.js";
 import { clearScreen } from "../utils/display.js";
 import { dateTimeFormat } from "../utils/format.js";
-
 
 const rateTax = 0.1;
 
@@ -30,11 +26,7 @@ export async function checkoutScreen(data) {
   );
 
   const initialTotals = calculateTotals(subTotalOrder);
-  printCheckout(
-    subTotalOrder,
-    initialTotals.tax,
-    initialTotals.grandTotal
-  );
+  printCheckout(subTotalOrder, initialTotals.tax, initialTotals.grandTotal);
 
   const ok = await confirm({ message: "Confirm Payment?" });
   if (!ok) {
@@ -60,7 +52,7 @@ export async function checkoutScreen(data) {
   });
 
   if (promoCode.trim().toLowerCase() === "cancel") {
-    return { screen: "main", data: {}, message: "" };
+    return { screen: "checkout", data: {}, message: "" };
   }
   const promo = findPromo(promoCode);
 
@@ -74,15 +66,6 @@ export async function checkoutScreen(data) {
     // Replace the summary with the totals after the promo is applied.
     clearScreen();
     printCheckout(subTotalOrder, tax, grandTotal, promo, discount);
-  }
-
-  const ok = await confirm({ message: "Confirm Payment?" });
-  if (!ok) {
-    return {
-      screen: "cart",
-      data: {},
-      message: "Checkout cancelled."
-    };
   }
 
   const customerName = await input({
@@ -159,11 +142,11 @@ export async function checkoutScreen(data) {
   };
 
   const { orderNo } = addHistory(trx);
-  clearCart();
+  clearCart(true);
 
   await input({
-    message: "Payment Successfull, Press Enter to continue....",
-  })
+    message: "Payment Successfull, Press Enter to continue...."
+  });
 
   return {
     screen: "receipt",
