@@ -8,6 +8,7 @@ import { mainScreen } from "./src/screens/main.js";
 import { receiptScreen } from "./src/screens/receipt.js";
 import { recommendationScreen } from "./src/screens/recommendation.js";
 import { analyticsScreen } from "./src/screens/analytics.js";
+import { historydetail} from "./src/state/historydetail.js"
 import { state } from "./src/state/index.js";
 import fetchMenuCategories from "./src/state/menu.js";
 import { clearScreen, displaySpinner } from "./src/utils/display.js";
@@ -23,6 +24,7 @@ const screens = {
   history: historyScreen,
   recommendation: recommendationScreen,
   analytics: analyticsScreen,
+  historyd: historydetail
 };
 
 const loadApp = async function () {

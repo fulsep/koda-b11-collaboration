@@ -44,7 +44,7 @@ export async function checkoutScreen(data) {
   });
 
   if (promoCode.trim().toLowerCase() === "cancel") {
-    return { screen: "checkout", data: {}, message: "" };
+    return { screen: "main", data: {}, message: "" };
   }
   const promo = findPromo(promoCode);
 
