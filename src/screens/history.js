@@ -43,7 +43,6 @@ export async function historyScreen(data) {
       ];
     },
   });
-  console.log("AAAAAAA", orderNo)
 
   if (orderNo === backToMenu) {
     return { screen: "main", data: {}, message: "" };
