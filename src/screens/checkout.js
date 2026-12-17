@@ -1,5 +1,8 @@
-import { confirm, input, select } from "@inquirer/prompts";
+import { confirm, input, number } from "@inquirer/prompts";
+import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
+import { addHistory } from "../state/history.js";
+import { findPromo } from "../state/promo.js";
 import { printCheckout } from "../state/checkout.js";
 import { addHistory } from "../state/history.js";
 import { state } from "../state/index.js";
@@ -22,11 +25,15 @@ export async function checkoutScreen(data) {
 
   const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
-    0,
+    0
   );
 
   const initialTotals = calculateTotals(subTotalOrder);
-  printCheckout(subTotalOrder, initialTotals.tax, initialTotals.grandTotal);
+  printCheckout(
+    subTotalOrder,
+    initialTotals.tax,
+    initialTotals.grandTotal
+  );
 
   const ok = await confirm({ message: "Confirm Payment?" });
   if (!ok) {
@@ -48,7 +55,7 @@ export async function checkoutScreen(data) {
         return true;
       }
       return "Promo code is not valid.";
-    },
+    }
   });
 
   if (promoCode.trim().toLowerCase() === "cancel") {
@@ -68,6 +75,15 @@ export async function checkoutScreen(data) {
     printCheckout(subTotalOrder, tax, grandTotal, promo, discount);
   }
 
+  const ok = await confirm({ message: "Confirm Payment?" });
+  if (!ok) {
+    return {
+      screen: "cart",
+      data: {},
+      message: "Checkout cancelled."
+    };
+  }
+
   const customerName = await input({
     message: `Please enter customer name (type "cancel" to cancel): `,
     validate: (value) => {
@@ -75,7 +91,7 @@ export async function checkoutScreen(data) {
         return "Customer name cannot be empty!";
       }
       return true;
-    },
+    }
   });
 
   if (customerName === "cancel") {
@@ -130,7 +146,7 @@ export async function checkoutScreen(data) {
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
-      amount: jumlah,
+      amount: jumlah
     })),
     subtotal: subTotalOrder,
     discount,
@@ -138,19 +154,19 @@ export async function checkoutScreen(data) {
     tax,
     total: grandTotal,
     pay,
-    change,
+    change
   };
 
   const { orderNo } = addHistory(trx);
-  clearCart(true);
+  clearCart();
 
   await input({
-    message: "Payment Successfull, Press Enter to continue...."
-  });
+    message: "Payment Successfull, Press Enter to continue....",
+  })
 
   return {
     screen: "receipt",
-    data: { orderNo: trx.orderNo },
-    message: "",
+    data: { orderNo },
+    message: ""
   };
 }
