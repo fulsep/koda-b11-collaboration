@@ -1,4 +1,7 @@
-import { confirm, input, number } from "@inquirer/prompts";
+import { confirm, input, select } from "@inquirer/prompts";
+import { clearCart } from "../state/cart.js";
+import { printCheckout } from "../state/checkout.js";
+import { addHistory } from "../state/history.js";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
@@ -9,6 +12,7 @@ import { state } from "../state/index.js";
 import { findPromo } from "../state/promo.js";
 import { clearScreen } from "../utils/display.js";
 import { dateTimeFormat } from "../utils/format.js";
+
 
 const rateTax = 0.1;
 
