@@ -6,7 +6,7 @@ import { cartBanner } from "../state/shared.js";
 import { displayBanner } from "../utils/display.js";
 import { formatRupiah } from "../utils/format.js";
 
-function printReceipt(trx) {
+export function printReceipt(trx) {
   displayBanner();
   cartBanner();
   console.log("");

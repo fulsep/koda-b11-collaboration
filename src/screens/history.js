@@ -100,9 +100,5 @@ export async function historyScreen(data) {
     };
   }
 
-  return {
-    screen: "receipt",
-    data: { orderNo },
-    message: "",
-  };
+  return { screen: "historyd", data: { orderNo }, message: "" };
 }
